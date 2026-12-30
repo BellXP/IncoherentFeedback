@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "incoherent-feedback"
+version = "1.0.0"
+description = "Offline-foldable boundary decoupling for LM heads and Softmax MoE routers"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Peng Xu"},
+    {name = "Jiacheng Sun", email = "sunjiacheng1@huawei.com"},
+]
+keywords = [
+    "pytorch",
+    "llm",
+    "moe",
+    "hadamard",
+    "quantization",
+    "massive-activations",
+    "muon",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.0"]
+
+[project.optional-dependencies]
+hub = ["safetensors>=0.4", "huggingface_hub>=0.20", "transformers>=4.36"]
+figures = ["matplotlib>=3.7", "numpy>=1.24"]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/BellXP/IncoherentFeedback"
+Repository = "https://github.com/BellXP/IncoherentFeedback"
+"Model Zoo" = "https://huggingface.co/BellXP/IncoherentFeedback"
+Paper = "https://arxiv.org/abs/2612.31016"
+
+[tool.setuptools.packages.find]
+include = ["incoherent_feedback*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
